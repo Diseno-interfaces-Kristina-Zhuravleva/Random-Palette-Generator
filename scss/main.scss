@@ -1,0 +1,89 @@
+@use 'sass:color';
+// Valores aleatorios /Saturación /Lightness
+$random-hue: random(360);
+$random-color: hsl($random-hue, 100%, 50%);
+
+//$l:math.percentage(math.random())
+//$s:math.percentage(math.random())
+
+// Color base
+$base-color: hsl($random-hue, 100%, 50%);
+$light-color: color.adjust($base-color, $lightness: 20%);
+$dark-color : color.adjust($base-color, $lightness: -20%);
+
+//$complementary-color: hsl($base-color, 75%, 35%);
+$complementary-color: color.adjust(color.complement($base-color),
+        $saturation: -25%,
+        $lightness: -15%);
+
+$success-color: mix(green, $base-color, 40%);
+$error-color: mix(red, $base-color, 40%);
+
+$text-color: mix(black, $base-color, 85%);
+$background-color: mix(white, $base-color, 90%);
+
+
+
+
+@media (prefers-color-scheme: dark) {
+    $base-color-dark: color.invert($base-color);
+    $light-color-dark: color.invert($light-color);
+    $dark-color-dark: color.invert($dark-color);
+    $complementary-color-dark: color.invert($complementary-color);
+    $success-color-dark: color.invert($success-color);
+    $error-color-dark: color.invert($error-color);
+    $text-color-dark: color.invert($text-color);
+    $background-color-dark: color.invert($background-color);
+
+    .container .adaptive {
+        background: #775533;
+
+    }
+}
+
+.container {
+    background-color: burlywood;
+
+    .color-base {
+        color: $base-color;
+        font-size: 6rem;
+    }
+
+    .color-l {
+        color: $light-color;
+        font-size: 5rem;
+    }
+
+    .color-d {
+        color: $dark-color;
+        font-size: 5rem;
+    }
+
+    .color-c {
+        color: $complementary-color;
+        font-size: 3rem;
+    }
+
+    .color-s {
+        color: $success-color;
+        font-size: 3rem;
+    }
+
+    .color-e {
+        color: $error-color;
+        font-size: 3rem;
+    }
+
+    .color-t {
+        color: $text-color;
+        font-size: 2rem;
+    }
+
+    .color-b {
+        color: $background-color;
+    }
+}
+
+
+// Bootstrap
+@import '../node_modules/bootstrap/scss/bootstrap';
